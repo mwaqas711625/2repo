@@ -33,10 +33,12 @@ if (
 }
 
 require_once __DIR__ . '/../database/config.php';
-
-$roleStatement = $pdo->prepare('SELECT role_name FROM roles WHERE role_id = :role_id LIMIT 1');
-$roleStatement->execute(['role_id' => (int) $_SESSION['user']['role_id']]);
-$role = $roleStatement->fetch();
+$pdo= new Database();
+$roleStatement = $pdo->SELECT("users", ["role_id"], ["email" => $_SESSION['user']['email']]);
+foreach ($roleStatement as $row) {
+    $role = $row;
+    break; // Exit after the first row
+}
 $roleName = strtolower(trim((string) ($role['role_name'] ?? '')));
 
 if (!in_array($roleName, ['admin', 'doctor', 'staff'], true)) {

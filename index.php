@@ -1,3 +1,12 @@
+
+<?php if (!empty($error)) { ?>
+
+    <div class="alert alert-danger">
+        <?php echo htmlspecialchars($error); ?>
+    </div>
+
+<?php } ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -166,7 +175,7 @@ body {
     <h2>Welcome Back!</h2>
     <p class="subtitle">Please login to your account</p>
 
-    <form id="loginForm" action="./dist/controller/login.php" method="POST"> 
+    <form id="loginForm" action="./dist/controller/authentication/login.php" method="POST"> 
 
         <div class="input-group">
             <label for="email">Email Address</label>
